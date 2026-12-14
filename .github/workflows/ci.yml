@@ -154,8 +154,8 @@ jobs:
     
     - name: Cargo audit
       if: ${{ !cancelled() }}
-      # Keep the existing cargo-deny exception for the unmaintained rustls-pemfile crate.
-      run: cargo audit
+      # Same exception as cargo-deny.toml; the reason is in docs/SECURITY_NOTES.md.
+      run: cargo audit --ignore RUSTSEC-2026-0620
 
   # Governance checks job
   governance:

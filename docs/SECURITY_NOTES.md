@@ -6,8 +6,9 @@ v1.0.1 web preview; kept current for the authenticated protocol branch.
 ## Dependency findings: status
 
 `cargo deny check`, `cargo audit` and `npm audit` (with development
-dependencies) report no findings on this revision, and no advisory is ignored
-in any configuration. What was open, and how each item was closed:
+dependencies) report no findings on this revision. One advisory is ignored,
+for the reason in item 6; no other advisory is ignored in any configuration.
+What was open, and how each item was closed:
 
 **1. Unmaintained ML-KEM packages** (RUSTSEC-2026-0161, -0162, -0163).
 `pqcrypto-mlkem`, `pqcrypto-traits` and `pqcrypto-internals` are replaced by
@@ -54,6 +55,19 @@ binary) and offers the X25519MLKEM768 key exchange group first, falling back
 to X25519. Evidence: a build from before the change and one from after pass
 the authenticated VPN and file-transfer tests with each other in both
 directions over QUIC.
+
+**6. Exception: RUSTSEC-2026-0620 for `curve25519-dalek` 4.1.3.** The
+advisory concerns the crate's AVX-512 backend. The 5.x copy is updated to
+5.1.0, which is patched. 4.1.3 remains through `ed25519-dalek` 2 and
+`x25519-dalek` 2, which `crypto`, `node` and `cli` depend on directly, and no
+patched 4.x release exists. The advisory states that 4.0.0 to 4.1.3 use the
+AVX-512 backend only when compiled with a nightly compiler; every build of
+this project uses stable 1.88.0 (`rust-toolchain.toml`, the workflows and both
+Dockerfiles). The advisory is therefore ignored in `cargo-deny.toml` (which
+`deny.toml` links to) and in the audit command in CI. A build with a nightly
+compiler is not covered by this reasoning. Remove the exception when
+`ed25519-dalek` and `x25519-dalek` move to 3.x; until then, condition 2 under
+"Conditions for calling a release ready" is not met.
 
 **mDNS remains removed.** Local peer discovery does not exist in this build:
 `CRYPRQ_ENABLE_MDNS=1` only logs that it is unavailable. It must not be
