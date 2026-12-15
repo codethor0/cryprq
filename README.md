@@ -145,7 +145,7 @@ See [direct transfer setup, security boundaries and WAN test recipe](docs/DIRECT
 | Quantum-security scope | **Ed25519 authentication is classical**, not post-quantum. Hybrid confidentiality does not make the entire system post-quantum secure against every threat. |
 | Test mode | Explicit fixed-key CLI test paths are for isolated labs only. The portal never enables test mode. |
 | Local discovery | None. mDNS is not compiled and peers are given explicit addresses. |
-| Supply chain | ML-KEM-768 comes from the RustCrypto `ml-kem` crate and is checked against NIST ACVP vectors. `cargo deny`, `cargo audit` and `npm audit` run in CI without exceptions. A clean scan covers known advisories only; the dependencies have not been audited by this project. |
+| Supply chain | ML-KEM-768 comes from the RustCrypto `ml-kem` crate and is checked against NIST ACVP vectors. `cargo deny`, `cargo audit` and `npm audit` run in CI; one advisory exception is documented in `docs/SECURITY_NOTES.md`. A clean scan covers known advisories only; the dependencies have not been audited by this project. |
 
 Do not treat this project as independently audited or production-approved. For reporting a potential vulnerability, contact **codethor@gmail.com**. Avoid submitting real private keys, credentials or sensitive packet captures in issues or logs.
 
