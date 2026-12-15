@@ -65,7 +65,12 @@ AVX-512 backend only when compiled with a nightly compiler; every build of
 this project uses stable 1.88.0 (`rust-toolchain.toml`, the workflows and both
 Dockerfiles). The advisory is therefore ignored in `cargo-deny.toml` (which
 `deny.toml` links to) and in the audit command in CI. A build with a nightly
-compiler is not covered by this reasoning. Remove the exception when
+compiler is not covered by this reasoning. The ignore names the advisory, not
+a version, so `cargo-deny.toml` also bans `curve25519-dalek` 5.0.x, which can
+select the backend on a stable compiler from 1.89 with AVX-512 target features.
+Per the advisory, `x25519-dalek`'s x-only multiplication is unaffected; for
+`ed25519-dalek` the worst case on an affected build is that a valid signature
+under an attacker-chosen key is rejected. Remove the exception when
 `ed25519-dalek` and `x25519-dalek` move to 3.x; until then, condition 2 under
 "Conditions for calling a release ready" is not met.
 

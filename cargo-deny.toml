@@ -30,3 +30,13 @@ ignore = [
     # Remove when ed25519-dalek and x25519-dalek move to 3.x.
     { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.x AVX-512 backend is nightly-only; builds use stable 1.88.0" },
 ]
+
+[bans]
+# The RUSTSEC-2026-0620 exception above is reasoned for curve25519-dalek 4.1.3
+# only. 5.0.0 can select the affected backend on a stable compiler (1.89 or
+# later with AVX-512 target features), so it must not return under the ignore.
+# A tilde requirement is used on purpose: cargo-deny 0.18.6 did not match a
+# comparator list such as ">=5.0.0, <5.1.0".
+deny = [
+    { crate = "curve25519-dalek@~5.0", reason = "RUSTSEC-2026-0620 is ignored for 4.1.3 only; use 5.1.0 or later" },
+]
